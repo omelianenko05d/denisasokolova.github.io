@@ -1,0 +1,112 @@
+/* základní nastavení stránky, zrušení okrajů a černé pozadí */
+body, html { 
+    margin: 0; 
+    padding: 0; 
+    background: black; 
+    color: white; 
+    overflow: hidden; 
+    font-family: sans-serif; 
+}
+
+/* nastavení hlavní herní plochy s barevným přechodem */
+#game-screen {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: radial-gradient(circle, #222 0%, #000 100%);
+}
+
+/* kontejner, který drží postavu uprostřed nad textem */
+#character-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    bottom: 180px; /* končí tam, kde začíná textové pole */
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    pointer-events: none; /* aby se přes postavu dalo klikat na tlačítka */
+    z-index: 1;
+}
+
+/* samotný obrázek postavy s červeným rámečkem */
+#sprite { 
+    max-width: 45%;
+    max-height: 70%;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    border: 2px solid #400; 
+    transition: 0.5s; 
+}
+
+/* černé poloprůhledné pole pro texty dole */
+#dialogue-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 180px;
+    background: rgba(0, 0, 0, 0.9);
+    border-top: 4px solid #400;
+    padding: 20px 50px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+/* vzhled jména postavy */
+#speaker-name { color: #ff4444; font-size: 1.5rem; margin-bottom: 10px; text-transform: uppercase; }
+
+/* vzhled textu příběhu */
+#message-text { font-size: 1.2rem; line-height: 1.4; color: #ddd; }
+
+/* kontejner pro umístění tlačítek voleb */
+#choice-overlay {
+    position: absolute;
+    top: 0; width: 100%; height: calc(100% - 180px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 40px; box-sizing: border-box; z-index: 5;
+}
+
+/* styl tlačítek pro hráče */
+button {
+    background: rgba(80, 0, 0, 0.4);
+    border: 2px solid #800;
+    color: white;
+    padding: 25px;
+    width: 250px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+/* efekt při najetí myší na tlačítko */
+button:hover { background: #800; box-shadow: 0 0 20px red; }
+
+/* animace pro hororové blikání obrazovky */
+.glitch { animation: shake 0.15s infinite; filter: invert(1) contrast(2); }
+@keyframes shake {
+    0% { transform: translate(2px, 2px); }
+    50% { transform: translate(-2px, -2px); }
+    100% { transform: translate(0, 0); }
+}
+
+
+#pdf-link {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #800; /* tmavě červená jako zbytek hry */
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid #800;
+    padding: 5px 10px;
+    z-index: 20;
+}
+
+#pdf-link:hover {
+    color: white;
+    background: #400;
+}
